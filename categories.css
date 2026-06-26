@@ -1,0 +1,708 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+:root{
+       --bg-primary:#0F1014;
+    --bg-secondary:#16181F;
+    --bg-card:#1A1D29;
+
+    --blue-primary:#00A8FF;
+    --blue-light:#29B6FF;
+    --blue-dark:#0078D4;
+
+    --text-primary:#FFFFFF;
+    --text-secondary:#B8B8B8;
+    --text-muted:#8A8A8A;
+
+    --border:#2C3040;
+}
+
+body{
+    background:linear-gradient(180deg,#0f1014,#131722,#0f1014);
+    overflow: hidden;
+}
+
+.sidebar{
+    width:90px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    overflow:hidden;
+    z-index:100;
+    transition:width 0.4s ease;
+}
+
+.sidebar:hover{
+    width:320px;
+}
+
+.sidecont{
+    height:100%;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+
+    background:linear-gradient(
+        to right,
+        rgba(0,0,0,0.95),
+        rgba(15,16,20,0.8),
+        rgba(15,16,20,0.5),
+        transparent
+    );
+}
+
+.sidelogo img{
+    width:60px;
+    height:60px;
+    margin:20px 15px 140px;
+}
+
+/* Sidebar Items */
+
+.sideicon{
+    height:70px;
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    padding-left:30px;
+
+    color:#A3A3A3;
+    text-decoration:none;
+
+    font-size:22px;
+
+    transition:all 0.3s ease;
+}
+
+.sideicon:hover{
+    color:white;
+}
+
+.sideicon i{
+    min-width:30px;
+    transition:all 0.3s ease;
+}
+
+.sideicon:hover i{
+    color:white;
+    transform:scale(1.1);
+}
+
+.sideicon p{
+    margin-left:20px;
+    white-space:nowrap;
+
+    opacity:0;
+    transform:translateX(-10px);
+
+    transition:all 0.3s ease;
+}
+
+.sidebar:hover .sideicon p{
+    opacity:1;
+    transform:translateX(0);
+}
+
+/* Active Menu */
+
+.active{
+    color:white;
+}
+
+.active i{
+    color:white;
+}
+
+.container{
+    display:flex;
+    flex-direction: column;
+    height: 100%;
+    width:100%;
+    /* position:relative; */
+}
+
+.content{
+background-color:var(--bg-secondary);
+height:100vh;
+width:100%;
+padding-left:90px;
+ overflow:hidden;
+}
+
+.content h2{
+    color:var(--text-primary);
+    padding:20px;
+    padding-top:30px;
+}
+
+.studiorow{
+    height:230px;
+    width:100%;
+    display:flex;
+    gap:20px;
+    flex-shrink:0;
+    /* border:2px solid white; */
+    align-items: center;
+    /* justify-content: center; */
+     overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    /* padding-left:200px; */
+       padding:20px;
+    /* justify-content:flex-start; */
+
+
+}
+
+.studiolist{
+    width:320px;
+    height:190px;
+    border-radius:8px;
+    /* border:2px solid white; */
+    flex-shrink:0;
+  
+
+
+}
+
+.studiolist img{
+    height:100%;
+    width:100%;
+    border-radius:8px;
+}
+
+.topcontent{
+    height:440px;
+    width:100%;
+    /* border:2px solid red; */
+    padding-top:120px;
+    margin-top:10px;
+    /* background-color: #00A8FF; */
+        background:linear-gradient(to bottom,#100028,#2a0018,#080b14, transparent 90%);
+
+    
+}
+
+.studiolist :hover{
+   transform: scale(1.2);
+
+    
+}
+
+
+
+
+.footer {
+    width: 100%;
+    background-color: #0a0b0e;
+    border-top: 1px solid #1e2130;
+    padding: 50px 100px 20px 100px;
+    margin-top: 40px;
+}
+
+.footer-top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e2130;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 150px;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.footer-col a {
+    color: #8a8a8a;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+    color: #ffffff;
+}
+
+.footer-lang-active {
+    color: #b8b8b8 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-lang-active i {
+    color: #b8b8b8;
+    font-size: 13px;
+}
+
+.footer-connect {
+    align-items: flex-start;
+}
+
+.footer-social {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    margin-bottom: 6px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1a1d29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b8b8b8 !important;
+    font-size: 16px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-social a:hover {
+    background: #2c3040;
+    color: #ffffff !important;
+}
+
+.footer-apps {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.footer-apps a img {
+    height: 38px;
+    width: auto;
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+}
+
+.footer-apps a:hover img {
+    opacity: 0.85;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom p {
+    color: #5a5a5a;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #5a5a5a;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #b8b8b8;
+}
+
+
+
+/* ============================================
+   MOBILE MENU - PURE CSS SOLUTION
+   ============================================ */
+
+/* Hide checkbox */
+.menu-toggle-checkbox {
+    display: none;
+}
+
+/* Mobile Menu Button - Hidden by default */
+.mobile-menu-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    z-index: 1500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+/* Hamburger Icon */
+.hamburger {
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    bottom: -8px;
+}
+
+/* Animate to X when checked */
+.menu-toggle-checkbox:checked + .mobile-menu-btn .hamburger {
+    background: transparent;
+}
+
+.menu-toggle-checkbox:checked + .mobile-menu-btn .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.menu-toggle-checkbox:checked + .mobile-menu-btn .hamburger::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+}
+
+.menu-toggle-checkbox:checked + .mobile-menu-btn {
+    background: linear-gradient(90deg, #0a84ff, #ff0080);
+}
+
+/* Overlay */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1900;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: none;
+}
+
+.menu-toggle-checkbox:checked ~ .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ============================================
+   XXL DEVICES (1200px and up) - Default/Desktop
+   Your base CSS above already covers this.
+   ============================================ */
+@media (min-width:1200px){
+    .sidebar:hover{
+        width:320px;
+    }
+}
+ 
+ 
+/* ============================================
+   XL DEVICES (992px - 1199px) - Small Laptops
+   ============================================ */
+@media (max-width:1199px){
+ 
+    .content h2{
+        font-size:21px;
+        padding:16px;
+        padding-top:26px;
+    }
+ 
+    .topcontent{
+        height:400px;
+        padding-top:100px;
+    }
+ 
+    .studiorow{
+        height:200px;
+        padding:16px;
+        gap:16px;
+    }
+ 
+    .studiolist{
+        width:270px;
+        height:160px;
+    }
+}
+ 
+ 
+/* ============================================
+   LG DEVICES (768px - 991px) - Tablets
+   ============================================ */
+@media (max-width:991px){
+ 
+    .sidebar{
+        width:70px;
+    }
+ 
+    .sidebar:hover{
+        width:260px;
+    }
+ 
+    .sidelogo img{
+        width:45px;
+        height:45px;
+        margin:15px 12px 100px;
+    }
+ 
+    .sideicon{
+        height:60px;
+        font-size:19px;
+        padding-left:22px;
+    }
+ 
+    .content{
+        padding-left:70px;
+    }
+ 
+    .content h2{
+        font-size:19px;
+        padding:14px;
+        padding-top:22px;
+    }
+ 
+    .topcontent{
+        height:340px;
+        padding-top:85px;
+    }
+ 
+    .studiorow{
+        height:170px;
+        padding:14px;
+        gap:14px;
+    }
+ 
+    .studiolist{
+        width:220px;
+        height:130px;
+    }
+ 
+    .footer{
+        padding:40px 40px 20px 40px;
+    }
+ 
+    .footer-top{
+        gap:30px;
+    }
+}
+ 
+ 
+/* ============================================
+   MD DEVICES (576px - 767px) - Large phones / small tablets
+   ============================================ */
+@media (max-width:767px){
+ 
+    body{
+        overflow:auto;
+    }
+ 
+    .sidebar{
+        transform:translateX(-100%);
+        transition:transform 0.4s ease;
+        width:260px;
+        z-index:2000;
+    }
+ 
+    .sidebar:hover{
+        width:260px;
+    }
+ 
+    .mobile-menu-btn{
+        display:flex;
+    }
+ 
+    .menu-overlay{
+        display:block;
+    }
+ 
+    .menu-toggle-checkbox:checked ~ .sidebar{
+        transform:translateX(0);
+    }
+ 
+    .sidecont{
+        background:rgba(10,11,14,0.98);
+    }
+ 
+    .sideicon p{
+        opacity:1;
+        transform:translateX(0);
+    }
+ 
+    .content{
+        padding-left:0;
+        height:auto;
+        overflow:visible;
+    }
+ 
+    .content h2{
+        font-size:17px;
+        padding:12px 16px;
+        padding-top:18px;
+    }
+ 
+    .topcontent{
+        height:auto;
+        padding-top:70px;
+        padding-bottom:20px;
+        margin-top:0;
+    }
+ 
+    .studiorow{
+        height:auto;
+        padding:12px 16px;
+        gap:12px;
+    }
+ 
+    .studiolist{
+        width:180px;
+        height:110px;
+    }
+}
+ 
+ 
+/* ============================================
+   SM DEVICES (376px - 575px) - Phones
+   ============================================ */
+@media (max-width:575px){
+ 
+    .content h2{
+        font-size:16px;
+        padding:10px 12px;
+        padding-top:16px;
+    }
+ 
+    .topcontent{
+        padding-top:65px;
+        padding-bottom:16px;
+    }
+ 
+    .studiorow{
+        padding:10px 12px;
+        gap:10px;
+    }
+ 
+    .studiolist{
+        width:150px;
+        height:92px;
+    }
+ 
+    .footer{
+        padding:30px 16px 16px 16px;
+    }
+ 
+    .footer-top{
+        flex-direction:column;
+        gap:24px;
+    }
+ 
+    .footer-bottom{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+    }
+ 
+    .footer-social a{
+        width:34px;
+        height:34px;
+        font-size:14px;
+    }
+ 
+    .footer-apps a img{
+        height:32px;
+    }
+}
+ 
+ 
+/* ============================================
+   XS DEVICES (0 - 375px) - Small phones
+   ============================================ */
+@media (max-width:375px){
+ 
+    .sidelogo img{
+        width:38px;
+        height:38px;
+        margin:12px 10px 80px;
+    }
+ 
+    .content h2{
+        font-size:14px;
+        padding:8px 10px;
+        padding-top:14px;
+    }
+ 
+    .topcontent{
+        padding-top:60px;
+        padding-bottom:12px;
+    }
+ 
+    .studiorow{
+        padding:8px 10px;
+        gap:8px;
+    }
+ 
+    .studiolist{
+        width:120px;
+        height:75px;
+    }
+ 
+    .footer-col h4{
+        font-size:14px;
+    }
+ 
+    .footer-col a{
+        font-size:13px;
+    }
+}
+ 
